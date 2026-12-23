@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage[authoryear]{natbib}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+
+\graphicspath{{../docs/screenshots/}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% Never split a paragraph across pages
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\interlinepenalty=10000
+\raggedbottom
+
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\onehalfspacing
+
+\title{\vspace{-3em}Where Does Great Coffee Come From?}
+\author{Venkat Neelraj Nitta}
+\date{December 2026\vspace{-1.5em}}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Coffee bags advertise a country of origin and a farm altitude, but few drinkers know whether these labels say anything about taste. This report presents an R Shiny dashboard, \textit{Where Does Great Coffee Come From?}, built from 1,309 Arabica samples that the Coffee Quality Institute (CQI) scored between 2010 and 2018 \citep{volpatto2019}. Expert tasters grade each sample out of 100, based on qualities such as aroma, acidity, and body. The dashboard is live at \url{https://neelraj.shinyapps.io/coffee-quality-dashboard/}, and its code is at \url{https://github.com/Subhash-269/coffee-quality-dashboard}.
+
+\section{Data Preparation}
+
+The Kaggle file holds 1,339 samples. The 28 Robusta samples were removed because they are graded on a different scale, as were one sample scored 0 and one with no country. Altitudes outside 200--3,000 m (for example, 190,164 m) were treated as entry errors and set to missing, leaving 272 samples without a farm height. Processing methods were grouped into washed, dried in the fruit, and other.
+
+\section{Target Audience}
+
+The dashboard is designed for everyday coffee drinkers who buy specialty beans and want to understand what the labels mean. They have no training in coffee tasting or statistics, so they need plain language, few controls, and conclusions they can act on. Their questions are: Which countries grow the best coffee? Does farm height matter? What does each country's coffee taste like, and does the way beans are prepared change it?
+
+\section{Design Choices}
+
+Three principles shape the dashboard. \textbf{Explain before showing:} each tab opens with a one-line summary, a three-band score scale (below 80 ordinary, 80--85 very good, 85+ excellent) gives the numbers meaning, and a glossary sits next to the taste charts. \textbf{Keep wording plain and brief:} labels such as ``Average score,'' ``Farm height,'' and ``Bean preparation'' replace industry terms, and each filter has a one-line hover hint. \textbf{State the finding:} every chart title is a sentence computed from the current filters, such as ``High farms score 1.4 points higher than low farms,'' so the headline always matches the chart \citep{knaflic2015}.
+
+The content is split into three tabs: origin and altitude, taste profile, and a data tab that documents the source and lists the highest-scoring samples. Four sidebar filters and a reset button update every chart, headline number, and title \citep{chang2026, sievert2025}. Detail is available on demand: hover tooltips give exact values and sample counts, and checkboxes reveal all countries, the spread of scores, and every individual sample.
+
+The visual style borrows from a coffee roastery: an espresso-brown header and sidebar, a cream page, and caramel as the single accent. Caramel marks the reader's chosen countries and ``better than average,'' slate blue marks ``worse than average,'' and everything else is a muted bean grey. Caramel and slate blue remain distinct for color-blind readers, and every colored value also carries a printed label.
+
+\section{Justification of Visualizations}
+
+\textbf{Ranked dot plot (Figure 1, left)} answers the first question. Country averages range only from 80.5 to 85.5, so bars starting at zero would look identical, while bars starting at 80 would exaggerate the gaps. Dots on a narrowed axis with printed values keep the differences visible without distorting them \citep{wickham2016}. By default, it shows the top 10 countries with at least 10 samples, keeping unreliable averages out. Ethiopia (85.5) and Kenya (84.3) lead; Nicaragua (80.5) is last of 19 ranked countries.
+
+\textbf{Diverging bar chart (Figure 1, right)} answers the second question. The 1,037 samples with a recorded altitude are grouped into three height bands and shown as points above or below the average, a comparison a non-expert can read in seconds. High farms (1,500 m and above) score $+1.0$, while low and medium farms score $-0.5$, a gap of 1.4 points. A toggle restores the full scatter plot with a trend line.
+
+\textbf{Heatmap (Figure 2, top)} answers the third question. Six qualities by up to eight countries form a natural grid. Each cell shows the difference from the average sample on a caramel--cream--slate scale labeled ``Better / Average / Worse,'' so readers compare colors instead of decoding scores such as 7.46. Ethiopia is above average on all six qualities, and Mexico is below on all six.
+
+\textbf{Dumbbell chart (Figure 2, bottom)} extends the third question to preparation. Each quality has one dot for washed and one for dried-in-fruit coffee, joined by a line, which makes the direction of every gap obvious. Dried-in-fruit coffee scores higher on all six qualities, but by at most 0.11 points out of 10, so the axis is zoomed in and the subtitle says so.
+
+\section{Conclusion and Limitations}
+
+Within a minute, a non-expert can see that both origin and altitude relate to quality, then test these patterns with the filters. With washed coffee only, for example, Kenya leads, the altitude gap widens to 1.9 points, and Ethiopia leaves the ranking because it has only eight washed samples. Limits remain: farms choose to submit samples, some countries have few, and the patterns are associations, not proof of cause.
+
+\begingroup
+\singlespacing
+{\small
+\setlength{\bibsep}{0pt}
+\begin{thebibliography}{9}
+
+\bibitem[Chang et~al.(2026)]{chang2026}
+Chang, W., Cheng, J., Allaire, J. J., Sievert, C., Schloerke, B., Aden-Buie, G., Xie, Y., Allen, J., McPherson, J., Dipert, A., \& Borges, B. (2026).
+\textit{shiny: Web application framework for R} (Version 1.15.0) [Computer software].
+\url{https://CRAN.R-project.org/package=shiny}
+
+\bibitem[Knaflic(2015)]{knaflic2015}
+Knaflic, C. N. (2015).
+\textit{Storytelling with data: A data visualization guide for business professionals}.
+Wiley.
+
+\bibitem[Sievert et~al.(2025)]{sievert2025}
+Sievert, C., Cheng, J., \& Aden-Buie, G. (2025).
+\textit{bslib: Custom Bootstrap Sass themes for shiny and rmarkdown} (Version 0.9.0) [Computer software].
+\url{https://CRAN.R-project.org/package=bslib}
+
+\bibitem[Volpatto(2019)]{volpatto2019}
+Volpatto, D. (2019).
+\textit{Coffee quality database from CQI} [Data set].
+Kaggle.
+\url{https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi}
+
+\bibitem[Wickham(2016)]{wickham2016}
+Wickham, H. (2016).
+\textit{ggplot2: Elegant graphics for data analysis} (2nd ed.).
+Springer.
+
+\end{thebibliography}
+}
+\endgroup
+
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.86\textwidth]{page1_origin.png}
+    \caption*{\textbf{Figure 1.} ``Origin \& altitude'' tab: headline numbers, the score scale, the country ranking, and the farm-height comparison. The sidebar filters apply to every chart.}
+    \vspace{1em}
+    \includegraphics[width=0.86\textwidth]{page2_taste.png}
+    \caption*{\textbf{Figure 2.} ``Taste profile'' tab: taste heatmap for the selected countries, washed vs.\ dried-in-fruit comparison, and glossary.}
+\end{figure}
+
+\end{document}

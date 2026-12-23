@@ -1,0 +1,21 @@
+# Raw data is downloaded from Kaggle (see README)
+data/raw/
+
+# R / Shiny
+.Rhistory
+.RData
+.Rproj.user/
+rsconnect/
+
+# LaTeX build files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
